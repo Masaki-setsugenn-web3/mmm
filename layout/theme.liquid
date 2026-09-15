@@ -28,7 +28,7 @@
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
-    {{- ‘add-featured-collection.css’ | asset_url | stylesheet_tag -}}
+    {{- add-featured-collection.css | asset_url | stylesheet_tag -}}
     {%- if page_description -%}
       <meta name="description" content="{{ page_description | escape }}">
     {%- endif -%}
@@ -223,3 +223,13 @@
 
   </body>
 </html>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{- ‘add-featured-collection.css’ | asset_url | stylesheet_tag -}}"
+  to: "{{- add-featured-collection.css | asset_url | stylesheet_tag -}}"
+  position: 1534..1598
+{% endcomment %}
