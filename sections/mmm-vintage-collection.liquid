@@ -88,14 +88,14 @@
               <div class="mmm-vc-card__veil" aria-hidden="true">
                 <span class="mmm-vc-card__veil-brand">{{ product.vendor }}</span>
                 <span class="mmm-vc-card__veil-title">{{ product.title }}</span>
-                <span class="mmm-vc-card__veil-price">{{ product.price | money }}</span>
+                <span class="mmm-vc-card__veil-price">{% if product.tags contains 'ASK' or product.tags contains 'ask' %}ASK{% else %}{{ product.price | money }}{% endif %}</span>
               </div>
             </div>
 
             {%- comment -%} Caption strip {%- endcomment -%}
             <div class="mmm-vc-card__cap">
               <span class="mmm-vc-card__cap-vendor">{{ product.vendor }}</span>
-              <span class="mmm-vc-card__cap-price">{{ product.price | money }}</span>
+              <span class="mmm-vc-card__cap-price">{% if product.tags contains 'ASK' or product.tags contains 'ask' %}ASK{% else %}{{ product.price | money }}{% endif %}</span>
             </div>
           </a>
         </article>

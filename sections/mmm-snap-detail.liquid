@@ -324,7 +324,7 @@
                       <span class="mmm-sd__product-vendor">{{ prod.vendor }}</span>
                     {%- endif -%}
                     <span class="mmm-sd__product-title">{{ prod.title }}</span>
-                    <span class="mmm-sd__product-price">{{ prod.price | money }}</span>
+                    <span class="mmm-sd__product-price">{% if prod.tags contains 'ASK' or prod.tags contains 'ask' %}ASK{% else %}{{ prod.price | money }}{% endif %}</span>
                   </div>
                 </a>
               {%- endfor -%}

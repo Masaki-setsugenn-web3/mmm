@@ -557,7 +557,7 @@
             <div {{ block.shopify_attributes }}>
               {%- form 'product', product, id: 'product-form-installment', class: 'installment caption-large' -%}
                 <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}"/>
-                {{ form | payment_terms }}
+                {%- unless product.tags contains 'ASK' or product.tags contains 'ask' -%}{{ form | payment_terms }}{%- endunless -%}
               {%- endform -%}
             </div>
           {%- when 'description' -%}
@@ -848,7 +848,7 @@
                       >
                         {{ variant.title }}
                         {%- if variant.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}
-                        - {{ variant.price | money | strip_html }}
+                        {%- unless product.tags contains 'ASK' or product.tags contains 'ask' -%}- {{ variant.price | money | strip_html }}{%- endunless -%}
                       </option>
                     {%- endfor -%}
                   </select>
@@ -857,6 +857,13 @@
               </div>
             </noscript>
           {%- when 'buy_buttons' -%}
+            {%- if product.tags contains 'ASK' or product.tags contains 'ask' -%}
+            <div class="product-ask-note" {{ block.shopify_attributes }}>
+              <p class="product-ask-note__ja">こちらのアイテムは店頭のみでのご案内です。</p>
+              <p class="product-ask-note__en">Available in-store only.</p>
+            </div>
+            <style>.product-ask-note{margin:1.5rem 0;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.25);text-align:center}.product-ask-note p{margin:0;line-height:1.7}.product-ask-note__en{font-size:1.2rem;letter-spacing:.06em;opacity:.7}</style>
+            {%- else -%}
             <product-form class="product-form" {{ block.shopify_attributes }}>
               <div class="product-form__error-message-wrapper" role="alert" hidden>
                 <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-error" viewBox="0 0 13 13">
@@ -919,6 +926,7 @@
                 </div>
               {%- endform -%}
             </product-form>
+            {%- endif -%}
 
             {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
 
@@ -1178,6 +1186,7 @@
   {%- endif -%}
 
   {%- assign sticky_cart = section.blocks | where: "type", "sticky_cart" | first -%}
+  {%- if sticky_cart and product.tags contains 'ASK' or sticky_cart and product.tags contains 'ask' -%}{%- assign sticky_cart = nil -%}{%- endif -%}
   {%- if sticky_cart -%}
     <link rel="stylesheet" href="{{ 'component-product-sticky-cart.css' | asset_url }}" media="print" onload="this.media='all'">
     <animate-sticky class="sticky-cart-wrapper hidden">
@@ -1386,8 +1395,9 @@
     "brand": {
       "@type": "Thing",
       "name": {{ product.vendor | json }}
-    },
-    "offers": [
+    }
+    {%- unless product.tags contains 'ASK' or product.tags contains 'ask' -%}
+    ,"offers": [
       {%- for variant in product.variants -%}
         {
           "@type" : "Offer",
@@ -1401,6 +1411,7 @@
         }{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
     ]
+    {%- endunless -%}
   }
 </script>
 

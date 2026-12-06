@@ -10,6 +10,10 @@
   Usage:
   {% render 'price', product: product %}
 {% endcomment %}
+{%- comment -%} 島田さん依頼(2026-12-06): タグ ASK の商品は金額を出さない（店頭のみでご案内） {%- endcomment -%}
+{%- if product.tags contains 'ASK' or product.tags contains 'ask' -%}
+<div class="price price--ask{% if price_class != blank %} {{ price_class }}{% endif %}"><dl><div class="price__regular"><dd><span class="price-item price-item--regular">ASK</span></dd></div></dl></div>
+{%- else -%}
 {%- liquid
   if use_variant
     assign target = product.selected_or_first_available_variant
@@ -125,3 +129,4 @@
     {%- endif -%}
   {%- endif -%}
 </div>
+{%- endif -%}

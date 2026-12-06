@@ -257,7 +257,8 @@
             <countdown-timer class="countdown countdown--compact" data-date="{{ card_product.metafields.theme.countdown.value | escape }}" data-compact="true"></countdown-timer>
           {%- endif -%}
 
-          {%- if show_quick_buy -%}
+          {%- if show_quick_buy and card_product.tags contains 'ASK' or show_quick_buy and card_product.tags contains 'ask' -%}
+            {%- elsif show_quick_buy -%}
             {%- if card_product.variants.size == 1 -%}
               <add-to-cart class="button button--small" data-variant-id="{{ card_product.selected_or_first_available_variant.id }}" tabindex="-1">
                 {%- liquid
