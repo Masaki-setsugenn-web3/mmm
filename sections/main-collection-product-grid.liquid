@@ -9,6 +9,11 @@
   assign enable_filtering = section.settings.enable_filtering
   assign filter_type = section.settings.filter_type
 
+  # ASK（店頭のみでのご案内）の一覧では、価格の絞り込みに最高額が出るので絞り込みと並べ替えを出さない（2026-12-07）
+  if collection.handle == 'ask'
+    assign enable_filtering = false
+    assign enable_sorting = false
+  endif
   if collection.all_products_count > 1000
     assign enable_filtering = false
   endif
